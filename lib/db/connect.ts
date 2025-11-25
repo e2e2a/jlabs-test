@@ -7,7 +7,6 @@ if (!MONGODB_URI) {
   throw new Error('Please define the MONGO_URI environment variable inside .env.local');
 }
 
-// Extend NodeJS global type
 declare global {
   var mongoose:
     | {
@@ -17,14 +16,13 @@ declare global {
     | undefined;
 }
 
-// ✅ Initialize global cache if not already set
 const globalCache = global.mongoose ?? {
   conn: null,
   promise: null,
 };
 
-global.mongoose = globalCache; // Ensure it’s always defined
-const cached = global.mongoose; // ✅ no longer possibly undefined
+global.mongoose = globalCache;
+const cached = global.mongoose;
 
 async function connectDb(): Promise<Mongoose> {
   if (cached.conn) {

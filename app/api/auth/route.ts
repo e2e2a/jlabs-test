@@ -16,7 +16,6 @@ export async function POST(req: NextRequest) {
         user = await userServices.create(data as IUserWithPassword);
         break;
       case 'login':
-        console.log('running')
         user = await userServices.login(data as IUserWithPassword);
         break;
       default:

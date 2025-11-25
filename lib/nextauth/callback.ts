@@ -7,20 +7,25 @@ import { userRepository } from '@/repository/user';
 export const authCallbacks = {
   async signIn(params: { user: User | AdapterUser; account: Account | null; profile?: Profile; email?: { verificationRequest?: boolean }; credentials?: Record<string, unknown> }): Promise<boolean> {
     const { user, account, profile } = params;
-    console.log('running ath')
     await connectDb();
-    if (account?.provider === 'credentials') {}
     return true;
   },
   async session(params: { session: Session; user: AdapterUser; token: JWT }) {
     const { session, user } = params;
     await connectDb();
-    console.log('user123', session)
+
     if (session && session.user.email) {
-      const user = await userRepository.getUser({ email: session.user.email }, true);
-      if(!user) return null
-      session.user._id = user._id as string;
+      const foundUser = await userRepository.getUser({ email: session.user.email }, true);
+      if (foundUser) {
+        session.user._id = foundUser._id as string;
+        session.user.email = foundUser.email;
+        session.user.emailVerified = null;
+      } else {
+        session.user._id = undefined;
+        session.user.emailVerified = null;
+      }
     }
+
     return session;
   },
 

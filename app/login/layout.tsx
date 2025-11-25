@@ -13,7 +13,6 @@ export default async function Layout({
   children: React.ReactNode;
 }>) {
   const session = await getServerSession(authOptions);
-  console.log('usasdasder', session);
   if (session && session?.user) {
     return redirect('/');
   }

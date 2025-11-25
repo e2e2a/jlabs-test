@@ -2,9 +2,8 @@ import { HttpError } from '@/lib/error';
 import { hashPassword, verifyPassword } from '@/lib/hash-password';
 import { loginSchema } from '@/lib/validators/login';
 import { validateRegisterSchema } from '@/lib/validators/register';
-import User from '@/models/user';
 import { userRepository } from '@/repository/user';
-import { IUser, IUserWithPassword } from '@/types';
+import { IUserWithPassword } from '@/types';
 
 export const userServices = {
   login: async (data: IUserWithPassword) => {

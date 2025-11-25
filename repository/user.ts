@@ -8,7 +8,7 @@ export const userRepository = {
     let query = User.findOne(data);
 
     if (excludePassword) {
-      query = query.select('-password'); // only works before execution
+      query = query.select('-password');
     }
 
     const user = await query.exec();

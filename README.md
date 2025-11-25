@@ -1,36 +1,94 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# JLabs IP & Auth Project
 
-## Getting Started
+A full-stack Next.js 14 application with authentication, user management, IP geolocation lookup, and map visualization.
 
-First, run the development server:
+---
+
+## Features
+
+### Authentication
+
+- Email/password login using NextAuth.js with Credentials Provider.
+- Passwords hashed using bcrypt.
+- Session handling with JWT.
+- Custom NextAuth callbacks for user sessions.
+
+### Users
+
+- User CRUD operations.
+- Seeder to prepopulate initial users.
+- Password hashing on creation.
+
+### IP & Geolocation Lookup
+
+- Automatically fetches the client’s IP and geolocation on page load.
+- Allows searching any IP address.
+- Displays IP information: city, region, country, postal code, timezone, location, and organization.
+- Keeps a history of searched IPs with delete option.
+- Interactive map using Leaflet to visualize IP location.
+
+### Frontend
+
+- React 18 + Next.js 14 App Router.
+- ShadCN UI components for inputs, buttons, and combobox (history search).
+- Responsive design.
+- Toast notifications for errors and success.
+
+---
+
+## Tech Stack
+
+- **Frontend:** React, Next.js 14 (App Router), ShadCN UI, React-Leaflet
+- **Backend:** Next.js API routes, NextAuth.js, MongoDB (Mongoose)
+- **Validation:** Zod
+- **Utilities:** bcrypt for password hashing, react-hot-toast
+- **External API:** [ipinfo.io](https://ipinfo.io)
+
+---
+
+## Setup
+
+1. Clone the repository:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone <repository-url>
+cd jlabs-test
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Install dependencies:
+```bash
+npm install
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. Create a .env file in the root:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```ini
+MONGO_URI="mongodb://localhost:27017/testdb"
+JWT_SECRET="supersecret777"
 
-## Learn More
+NEXT_PUBLIC_BASE_URL=http://localhost:3000
+NEXTAUTH_SECRET=someVeryStrongRandomString
 
-To learn more about Next.js, take a look at the following resources:
+IPINFO_TOKEN="your-token"
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+4. Database Seeding
+```
+npm run seed
+```
 
-## Deploy on Vercel
+Default seeded users:
+| Email                                             | Password    |
+| ------------------------------------------------- | ----------- |
+| [alice@example.com](mailto:alice@example.com)     | password123 |
+| [bob@example.com](mailto:bob@example.com)         | secret123   |
+| [charlie@example.com](mailto:charlie@example.com) | mypassword  |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+NPM Scripts
+| Command                        | Description                                 |
+| ------------------------------ | ------------------------------------------- |
+| `npm run dev`                  | Start development server (`localhost:3000`) |
+| `npm run build`                | Build the Next.js app for production        |
+| `npm start`                    | Start production server                     |
+| `npx ts-node seeders/index.ts` | Seed the database with default users        |
