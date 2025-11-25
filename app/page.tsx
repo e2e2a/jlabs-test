@@ -6,6 +6,7 @@ import { toast } from 'react-hot-toast';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import IPMap from '@/components/ip-map';
+import LogoutButton from '@/components/logout-button';
 interface IPInfo {
   ip: string;
   city?: string;
@@ -96,6 +97,9 @@ export default function HomePage() {
 
   return (
     <div className='p-8 max-w-4xl mx-auto space-y-6'>
+      <div className="w-full text-end">
+        <LogoutButton />
+      </div>
       <h1 className='text-3xl font-bold'>IP & Geolocation Lookup</h1>
 
       <div className='flex gap-2'>

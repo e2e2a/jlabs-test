@@ -9,6 +9,7 @@ import { FieldGroup } from './ui/field';
 import { userClient } from '@/lib/api/userClient';
 import { makeToastError, makeToastSucess } from '@/lib/toast';
 import { loginSchema } from '@/lib/validators/login';
+import { signIn } from 'next-auth/react';
 
 type LoginInput = z.infer<typeof loginSchema>;
 
@@ -31,6 +32,9 @@ const RegisterForm = () => {
         password,
       });
       if (result) makeToastSucess('Redirecting To Homepage!');
+      await signIn('credentials', {
+        email: result.email,
+      });
     } catch (err) {
       const message = err instanceof Error ? err.message : String(err);
       makeToastError(message);

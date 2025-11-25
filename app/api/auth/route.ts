@@ -17,6 +17,7 @@ export async function POST(req: NextRequest) {
         break;
       case 'login':
         user = await userServices.login(data as IUserWithPassword);
+        console.log('user', user)
         break;
       default:
         throw new HttpError('Email already exists in this level.', 400);
