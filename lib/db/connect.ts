@@ -1,12 +1,5 @@
 import mongoose, { Mongoose } from 'mongoose';
-import '@/models/node';
-import '@/models/project';
-import '@/models/account';
 import '@/models/user';
-import '@/models/profile';
-import '@/models/session';
-import '@/models/accessRecord';
-import '@/models/member';
 
 const MONGODB_URI = process.env.MONGO_URI;
 
